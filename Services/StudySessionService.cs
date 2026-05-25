@@ -10,6 +10,12 @@ public class StudySessionService
     {
         _studySessions.Add(session);
     }
+
+    public List<StudySession> GetAllSessions()
+    {
+        return _studySessions;
+    }
+    
 }
 
 
