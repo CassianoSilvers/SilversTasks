@@ -5,9 +5,13 @@ namespace SilversTasks.Services;
 public class StudySessionService
 {
     private List<StudySession> _studySessions = new();
+    private int _nextId = 1;
 
     public void AddSession(StudySession session)
     {
+        session.Id = _nextId;
+        _nextId++;
+
         _studySessions.Add(session);
     }
 
@@ -15,8 +19,4 @@ public class StudySessionService
     {
         return _studySessions;
     }
-    
 }
-
-
-
