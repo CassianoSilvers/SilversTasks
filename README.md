@@ -1,34 +1,41 @@
 # SilversTasks
 
-Sistema de acompanhamento de sessões de estudo desenvolvido em C# com foco em aprendizado de backend e boas práticas de desenvolvimento.
+Sistema de acompanhamento de sessões de estudo desenvolvido em C# e .NET como parte da minha jornada de aprendizado em desenvolvimento backend.
 
-## Objetivo
+## Status do projeto
 
-O projeto foi criado para praticar:
+Em desenvolvimento.
 
-- Lógica de programação
-- Programação Orientada a Objetos
-- Organização de projetos
-- Estruturação backend
-- Boas práticas com C#
-- Evolução gradual de arquitetura
+Atualmente o projeto possui uma aplicação console com cadastro e listagem de sessões de estudo em memória.
 
-## Tecnologias
+## Sobre o projeto
+
+Este projeto faz parte da minha jornada de estudos para me tornar desenvolvedor backend utilizando C# e .NET.
+
+O objetivo é evoluir gradualmente a aplicação, aplicando conceitos de Programação Orientada a Objetos, organização de código, persistência de dados, APIs e boas práticas utilizadas no mercado.
+
+## Funcionalidades atuais
+
+- Cadastro de sessões de estudo
+- Listagem de sessões cadastradas
+- Geração automática de identificador para cada sessão
+- Organização inicial em camadas: Models, Services e UI
+
+## Tecnologias utilizadas
 
 - C#
 - .NET
 - Console Application
 
-## Estrutura Inicial
+## Estrutura do projeto
 
 ```text
-Models/
-Services/
-UI/
-```
-
-## Funcionalidades atuais
-
-- Estrutura inicial do projeto
-- Modelagem da entidade StudySession
-- Serviço para gerenciamento de sessões de estudo
+SilversTasks/
+├── Models/
+│   └── StudySession.cs
+├── Services/
+│   └── StudySessionService.cs
+├── UI/
+│   └── Menu.cs
+├── Program.cs
+└── README.md
