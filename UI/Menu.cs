@@ -15,14 +15,14 @@ public class Menu
         {
             ShowOptions();
 
-            Console.Write("Escolha uma opcao: ");
+            Console.Write("Escolha uma opção: ");
             string input = Console.ReadLine()!;
 
             bool success = int.TryParse(input, out option);
 
             if (!success)
             {
-                Console.WriteLine("Opcao invalida. Digite um numero.");
+                Console.WriteLine("Opção inválida. Digite um número.");
                 Console.WriteLine();
                 option = -1;
                 continue;
@@ -42,7 +42,7 @@ public class Menu
             }
             else
             {
-                Console.WriteLine("Opcao inexistente.");
+                Console.WriteLine("Opção inexistente.");
             }
 
             Console.WriteLine();
@@ -52,17 +52,17 @@ public class Menu
     private static void ShowOptions()
     {
         Console.WriteLine("===== SilversTasks =====");
-        Console.WriteLine("1 - Cadastrar sessao");
-        Console.WriteLine("2 - Listar sessoes");
+        Console.WriteLine("1 - Cadastrar sesssão");
+        Console.WriteLine("2 - Listar sessões");
         Console.WriteLine("0 - Sair");
     }
 
     private static void RegisterSession()
     {
-        Console.Write("Materia: ");
+        Console.Write("Matéria: ");
         string subject = Console.ReadLine()!;
 
-        Console.Write("Topico: ");
+        Console.Write("Tópico: ");
         string topic = Console.ReadLine()!;
 
         int durationInMinutes = ReadValidDuration();
@@ -77,20 +77,26 @@ public class Menu
 
         _studySessionService.AddSession(session);
 
-        Console.WriteLine("Sessao cadastrada com sucesso!");
+        Console.WriteLine("Sessão cadastrada com sucesso!");
     }
 
     private static void ListSessions()
     {
         List<StudySession> sessions = _studySessionService.GetAllSessions();
 
+        if (sessions.Count == 0)
+        {
+            Console.WriteLine("Nenhuma sessão cadastrada.");
+            return;
+        }
+
         foreach (StudySession session in sessions)
         {
             Console.WriteLine($"Id: {session.Id}");
-            Console.WriteLine($"Materia: {session.Subject}");
-            Console.WriteLine($"Topico: {session.Topic}");
+            Console.WriteLine($"Matéria: {session.Subject}");
+            Console.WriteLine($"Tópico: {session.Topic}");
             Console.WriteLine($"Data: {session.Date}");
-            Console.WriteLine($"Duracao: {session.DurationInMinutes} minutos");
+            Console.WriteLine($"Duração: {session.DurationInMinutes} minutos");
             Console.WriteLine();
         }
     }
@@ -101,7 +107,7 @@ public class Menu
 
         while (true)
         {
-            Console.Write("Duracao em minutos: ");
+            Console.Write("Duração em minutos: ");
             string durationInput = Console.ReadLine()!;
 
             bool validDuration = int.TryParse(durationInput, out durationInMinutes);
@@ -111,7 +117,7 @@ public class Menu
                 return durationInMinutes;
             }
 
-            Console.WriteLine("Duracao invalida. Digite um numero.");
+            Console.WriteLine("Duração inválida. Digite um número.");
         }
     }
 }
