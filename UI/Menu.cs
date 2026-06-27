@@ -36,6 +36,10 @@ public class Menu
             {
                 ListSessions();
             }
+            else if (option == 3)
+            {
+                ShowTotalStudyTime();
+            }
             else if (option == 0)
             {
                 Console.WriteLine("Encerrando...");
@@ -54,6 +58,7 @@ public class Menu
         Console.WriteLine("===== SilversTasks =====");
         Console.WriteLine("1 - Cadastrar sessão");
         Console.WriteLine("2 - Listar sessões");
+        Console.WriteLine("3 - Ver total estudado");
         Console.WriteLine("0 - Sair");
     }
 
@@ -68,7 +73,7 @@ public class Menu
         int durationInMinutes = ReadValidDuration();
 
         StudySession session = new StudySession
-        { 
+        {
             Subject = subject,
             Topic = topic,
             Date = DateTime.Now,
@@ -119,5 +124,12 @@ public class Menu
 
             Console.WriteLine("Duração inválida. Digite um número.");
         }
+    }
+
+    private static void ShowTotalStudyTime()
+    {
+        int totalMinutes = _studySessionService.GetTotalStudyTimeInMinutes();
+
+        Console.WriteLine($"Total estudado: {totalMinutes} minutos");
     }
 }
