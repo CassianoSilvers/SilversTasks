@@ -19,4 +19,16 @@ public class StudySessionService
     {
         return _studySessions;
     }
+
+    public int GetTotalStudyTimeInMinutes()
+    {
+        int total = 0;
+
+        foreach (StudySession session in _studySessions)
+        {
+            total += session.DurationInMinutes;
+        }
+
+        return total;
+    }
 }

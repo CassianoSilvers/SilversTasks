@@ -52,7 +52,7 @@ public class Menu
     private static void ShowOptions()
     {
         Console.WriteLine("===== SilversTasks =====");
-        Console.WriteLine("1 - Cadastrar sesssão");
+        Console.WriteLine("1 - Cadastrar sessão");
         Console.WriteLine("2 - Listar sessões");
         Console.WriteLine("0 - Sair");
     }
@@ -68,7 +68,7 @@ public class Menu
         int durationInMinutes = ReadValidDuration();
 
         StudySession session = new StudySession
-        {
+        { 
             Subject = subject,
             Topic = topic,
             Date = DateTime.Now,
