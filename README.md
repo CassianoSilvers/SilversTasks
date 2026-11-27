@@ -6,7 +6,7 @@ Sistema de acompanhamento de sessões de estudo desenvolvido em C# e .NET como p
 
 Em desenvolvimento.
 
-Atualmente o projeto possui uma aplicação console com cadastro e listagem de sessões de estudo em memória.
+Atualmente o projeto possui uma aplicação console para organizar áreas, tarefas e sessões de estudo em memória. Os dados são perdidos ao encerrar a aplicação.
 
 ## Sobre o projeto
 
@@ -16,9 +16,11 @@ O objetivo é evoluir gradualmente a aplicação, aplicando conceitos de Program
 
 ## Funcionalidades atuais
 
-- Cadastro de sessões de estudo
-- Listagem de sessões cadastradas
-- Geração automática de identificador para cada sessão
+- Cadastro e listagem de áreas de estudo
+- Cadastro e listagem de tarefas por área, com prazo opcional e alteração de status (a fazer, em andamento ou concluída)
+- Cadastro e listagem de sessões por área e consulta do tempo total estudado
+- Validação de campos obrigatórios, duração positiva e vínculo com uma área existente
+- Geração automática de identificadores
 - Organização inicial em camadas: Models, Services e UI
 
 ## Tecnologias utilizadas
@@ -27,15 +29,29 @@ O objetivo é evoluir gradualmente a aplicação, aplicando conceitos de Program
 - .NET
 - Console Application
 
+## Como executar
+
+Instale o SDK do .NET 10 e, na pasta do projeto, execute:
+
+```bash
+dotnet run
+```
+
+Cadastre uma área antes de adicionar tarefas ou sessões. Use o identificador exibido na listagem para selecionar a área. O cadastro de sessões usa a data e hora atuais.
+
 ## Estrutura do projeto
 
 ```text
 SilversTasks/
 ├── Models/
-│   └── StudySession.cs
+│   ├── StudyArea.cs
+│   ├── StudySession.cs
+│   └── StudyTask.cs
 ├── Services/
 │   └── StudySessionService.cs
 ├── UI/
 │   └── Menu.cs
 ├── Program.cs
+├── SilversTasks.csproj
 └── README.md
+```
